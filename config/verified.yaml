@@ -1,0 +1,6 @@
+# Versiones contra las que se verificó docs/compatibility.md. `aitk doctor` avisa cuando la instalada
+# va por delante en versión mayor o menor: toca repasar la matriz y actualizar este fichero.
+date: 2026-12-04
+claude: 2.1.322
+codex: 0.171.0
+opencode: 2.4.3

@@ -1,0 +1,6 @@
+{
+  "name": "aitk-context",
+  "version": "0.2.0",
+  "description": "Mide el contexto de la sesión: panel /aitk-context-panel y datos para la skill aitk-context-check.",
+  "types": "./types/index.d.ts"
+}

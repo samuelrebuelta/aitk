@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Comprueba el repositorio antes de subir: no depende de que CI esté disponible.
+# Se activa con `npm install` (script prepare) o `git config core.hooksPath .githooks`. Sáltalo con `git push --no-verify`.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+# Desde un worktree git exporta GIT_DIR al hook: los tests que crean repos temporales lo heredarían.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
+npm run --silent check

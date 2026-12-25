@@ -1,0 +1,6 @@
+{
+  "name": "aitk-usage",
+  "version": "0.1.0",
+  "description": "Guarda el uso del plan de Claude para `aitk usage` y avisa al agente de que ceda el relevo cerca del límite.",
+  "types": "./types/index.d.ts"
+}

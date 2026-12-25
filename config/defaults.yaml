@@ -1,0 +1,13 @@
+# Comportamiento por defecto de la CLI. Se puede sobrescribir en ~/.aitk/config.local.yaml bajo `defaults:`.
+
+# Crea ~/.local/bin/aitk apuntando a bin/aitk (sin npm link ni dependencias globales).
+cliLink: true
+
+claude:
+  # Instala los plugins de plugins/ (mods de Claude Code) con `claude plugin install --scope user`.
+  plugins: true
+
+opencode:
+  # OpenCode descubre ~/.claude/skills y ~/.agents/skills: si Claude Code o Codex ya instalan las skills,
+  # no se crea una tercera copia en ~/.config/opencode/skills.
+  reuseDiscoveredSkills: true

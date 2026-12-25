@@ -1,0 +1,26 @@
+{
+  "name": "aitk",
+  "owner": {
+    "name": "aitk"
+  },
+  "metadata": {
+    "description": "Plugins de aitk para Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "aitk-context",
+      "source": "./plugins/aitk-context",
+      "description": "Mide el contexto de la sesión: panel /aitk-context-panel y datos para la skill aitk-context-check."
+    },
+    {
+      "name": "aitk-core",
+      "source": "./plugins/aitk-core",
+      "description": "Hooks de aitk: aviso de toolkit desactualizado y recordatorio de limpieza de builds."
+    },
+    {
+      "name": "aitk-usage",
+      "source": "./plugins/aitk-usage",
+      "description": "Guarda el uso del plan de Claude para `aitk usage` y avisa al agente de que ceda el relevo cerca del límite."
+    }
+  ]
+}

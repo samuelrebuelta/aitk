@@ -1,0 +1,5 @@
+{
+  "name": "aitk-core",
+  "version": "0.1.0",
+  "description": "Hooks de aitk: aviso de toolkit desactualizado al empezar y recordatorio de limpieza de builds al terminar."
+}

@@ -1,0 +1,72 @@
+# Frases que deben activar cada skill (`should`) y frases parecidas que no (`shouldNot`).
+# Se ejecutan con `aitk eval activation`: cada frase es una llamada a `claude -p` con la herramienta Skill
+# como única herramienta, contra las skills instaladas (ejecuta `aitk sync` antes).
+aitk-code-review:
+  should:
+    - Revisa el diff de mi rama frente a main antes de abrir la PR
+    - Mira los cambios que tengo staged y dime si ves algún bug
+  shouldNot:
+    - Explícame qué hace git rebase --onto
+aitk-ui-review:
+  should:
+    - He cambiado el modal de login, revisa la accesibilidad y que el diseño cuadre con el design system
+    - Comprueba el impacto SEO de las rutas nuevas de la landing
+  shouldNot:
+    - Escribe un título con gancho para la página de precios
+aitk-browser-testing:
+  should:
+    - Arranca la app en local y prueba el flujo de checkout como un usuario real
+  shouldNot:
+    - Qué diferencia hay entre Playwright y Cypress
+aitk-performance:
+  should:
+    - El LCP de la página de producto ha empeorado desde el último despliegue, investiga por qué
+  shouldNot:
+    - Cambia el color del botón a azul
+aitk-architecture:
+  should:
+    - Necesito decidir entre un monorepo y repos separados para la migración, compara opciones con sus trade-offs
+  shouldNot:
+    - Añade un campo opcional a esta interfaz
+aitk-debug:
+  should:
+    - Este test falla solo a veces en CI y no sé por qué, ayúdame a diagnosticarlo
+    - Desde ayer el formulario lanza un TypeError al enviar, encuentra la causa
+  shouldNot:
+    - Añade un botón de exportar a CSV
+aitk-plan:
+  should:
+    - Antes de tocar nada, hazme un plan por pasos para migrar la autenticación a OAuth
+  shouldNot:
+    - Corrige esta errata del README
+aitk-pr:
+  should:
+    - Junta los commits wip y redacta la descripción de la PR
+  shouldNot:
+    - Revisa esta PR y dime si la aprobarías
+aitk-context-setup:
+  should:
+    - Monta el setup IA de este repositorio para que lo usen Claude Code y Codex
+  shouldNot:
+    - Añade un test para esta función
+aitk-context-check:
+  should:
+    - Cómo voy de contexto
+    - Esta sesión va muy lenta, ¿sigo aquí o abro otra?
+  shouldNot:
+    - Audita el AGENTS.md de este repositorio
+aitk-brain:
+  should:
+    - Retoma donde lo dejó Codex
+    - Deja el relevo, voy a seguir mañana con otro agente
+    - Monta el AI Brain en Notion
+    - Qué tengo pendiente
+  shouldNot:
+    - Resume este fichero en tres líneas
+    - Guarda en Notion las notas de esta reunión
+aitk-delegate-task:
+  should:
+    - Que opencode revise los cambios de mi rama antes de abrir la PR
+    - Delega este paso en Copilot con Sonnet
+  shouldNot:
+    - Revisa los cambios de mi rama antes de abrir la PR
