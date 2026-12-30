@@ -14,7 +14,7 @@
 | `aitk-pr` | Juntar commits `wip:`, comprobar y redactar la descripción de la PR (sin publicar) | «Prepara la PR» | — |
 | `aitk-context-setup` | Arquitectura de contexto IA de un repositorio (AGENTS.md común, CLAUDE.md mínimo, mapa, canónico, specs, skills de proyecto, hooks) y auditoría de madurez | «Monta el setup IA de este repo» / «Audita el contexto IA» | layout, entrypoints, knowledge-and-specs, skills-hooks-tools, audit-checklist |
 | `aitk-context-check` | Diagnóstico en lenguaje natural del contexto de la sesión actual: qué lo llena y si conviene seguir, compactar o abrir otra. Los datos los pone el plugin `aitk-context` (solo Claude Code) | «¿Cómo voy de contexto?» | — |
-| `aitk-brain` | AI Brain en Notion: montar la base «Relevos» y retomar, actualizar, ceder y cerrar tareas entre sesiones y agentes, contrastando con git | «Monta el cerebro» / «Deja el relevo» / «Retoma» / «¿Qué tengo pendiente?» | esquema |
+| `aitk-brain` | AI Brain en Notion: montar la base «Relevos» y retomar, actualizar, ceder y cerrar tareas, o el proyecto que las agrupa, entre sesiones y agentes, contrastando con git | «Monta el cerebro» / «Deja el relevo» / «Retoma» / «¿Qué tengo pendiente?» | esquema |
 | `aitk-delegate-task` | Asignar una fase de una tarea a otro agente CLI (opencode hoy, extensible a Codex): encargo con worktree, modo `read`/`write`, modelo y prompt; espera, recogida, comprobación de git y validación de cada hallazgo | «Que opencode revise mi rama antes de la PR» | adapters |
 
 El vocabulario común (PASS/FAIL/SKIPPED/BLOCKED, gravedades, campos de hallazgo y veredicto) se define una sola vez en `aitk-code-review/references/report-template.md`.

@@ -48,13 +48,15 @@ El agente usa `aitk-browser-testing`: arranca la app en local, comprueba que la 
 
 `aitk-brain` permite que una tarea de varios pasos sobreviva a límites de cupo o de contexto y a cambios de herramienta (por ejemplo, empezar en Claude Code y seguir en Codex u OpenCode). El cerebro es una sola base, «Relevos», con una fila por tarea viva; lo cerrado vive en la PR, el ticket y git. Se usa cuando lo pides o cuando la tarea modifica código y puede no acabar en la sesión, y es trabajo de la sesión principal.
 
-1. **Montarlo** («monta el cerebro»): crea o comprueba la página «AI Brain», la base «Relevos» con su plantilla y la vista «Abiertos», y la «Agent Operating Guide». Si algo ya existe y es distinto, enseña el cambio antes de aplicarlo. Esquema completo en [skills/aitk-brain/references/esquema.md](../skills/aitk-brain/references/esquema.md).
+1. **Montarlo** («monta el cerebro»): crea o comprueba la página «AI Brain», la base «Relevos» con sus plantillas y la vista «Abiertos», y la «Agent Operating Guide». Si algo ya existe y es distinto, enseña el cambio antes de aplicarlo. Esquema completo en [skills/aitk-brain/references/esquema.md](../skills/aitk-brain/references/esquema.md).
 2. **Al empezar una tarea larga**: busca en la vista «Abiertos» la fila de su `Repo` (`owner/nombre`) y `Rama`; si no hay, la crea en estado `Activo`.
-3. **Durante el trabajo**: tras cada paso, commit `wip: <paso>`, actualiza el relevo y ejecuta `aitk usage`. Si la tarea espera algo de ti, estado `Esperando` y en «Qué espera» lo que tienes que hacer.
+3. **Durante el trabajo**: tras cada paso, commit `wip: <paso>`, reescribe el relevo con el estado actual (sin ir añadiendo avances) y ejecuta `aitk usage`. Si la tarea espera algo de ti, estado `Esperando` y en «Qué espera» lo que tienes que hacer.
 4. **Al ceder** («deja el relevo», o cuando `aitk usage` o el plugin `aitk-usage` avisan: 5 h ≥85 %, semanal ≥95 %): commit `wip:` si no rompe la rama, siguiente paso concreto, comandos de verificación y estado `Cedido`.
 5. **Al retomar** («retoma», «continúa donde lo dejó…»): lee el relevo, lo contrasta con `git log`, `git status` y `git diff` (manda git) y sigue por «Siguiente paso».
 6. **Al cerrar** (PR abierta o mergeada, o descartada): recuerda juntar los commits `wip:` y manda la fila a la papelera.
 7. **«¿Qué tengo pendiente?»** lista la vista «Abiertos»; **«limpia el cerebro»** propone borrar los relevos parados más de 30 días.
+
+**Relevo de proyecto**: una sesión que coordina varias tareas lleva su propia fila, «Proyecto · <nombre>», con el objetivo, las decisiones comunes y una línea por tarea que enlaza su relevo, su ticket o su PR. Así puedes cerrarla en un hito y decir en una nueva «retoma el relevo del webview».
 
 Para que el agente no busque la base en cada sesión, guarda sus referencias en `~/.aitk/config.local.yaml` y ejecuta `aitk sync`; se añaden a las instrucciones globales (la clave antigua `relevo:` se sigue leyendo):
 
